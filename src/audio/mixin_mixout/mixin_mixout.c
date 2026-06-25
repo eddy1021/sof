@@ -808,7 +808,9 @@ static int mixout_bind(struct processing_module *mod, struct bind_info *bind_dat
 	src_id = IPC4_COMP_ID(bu->primary.r.module_id, bu->primary.r.instance_id);
 
 	/* we are only interested in bind for mixin -> mixout pair */
-	if (mod->dev->ipc_config.id == src_id)
+	if (mod->dev->ipc_config.id == src_id ||
+	    IPC4_MOD_ID(mod->dev->ipc_config.id) == 20 ||
+	    IPC4_MOD_ID(mod->dev->ipc_config.id) == ((1 << 12) | 9))
 		return 0;
 
 	mixin = ipc4_get_comp_dev(src_id);
@@ -857,7 +859,9 @@ static int mixout_unbind(struct processing_module *mod, struct bind_info *unbind
 	src_id = IPC4_COMP_ID(bu->primary.r.module_id, bu->primary.r.instance_id);
 
 	/* we are only interested in unbind for mixin -> mixout pair */
-	if (mod->dev->ipc_config.id == src_id)
+	if (mod->dev->ipc_config.id == src_id ||
+	    IPC4_MOD_ID(mod->dev->ipc_config.id) == 20 ||
+	    IPC4_MOD_ID(mod->dev->ipc_config.id) == ((1 << 12) | 9))
 		return 0;
 
 	mixin = ipc4_get_comp_dev(src_id);

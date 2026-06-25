@@ -3,7 +3,7 @@
 is_zephyr(zephyr)
 if(zephyr) ###  Zephyr ###
 
-	set(THIRD_PARTY ${SOF_ROOT_SOURCE_DIRECTORY}/third_party)
+	set(THIRD_PARTY ${sof_top_dir}/third_party)
 	if(CONFIG_IPC_MAJOR_3)
 		set(ipc_suffix ipc3)
 	elseif(CONFIG_IPC_MAJOR_4)
@@ -29,8 +29,8 @@ if(zephyr) ###  Zephyr ###
 			zephyr_include_directories(${THIRD_PARTY}/include)
 			target_link_directories(SOF INTERFACE ${THIRD_PARTY}/lib)
 			target_link_libraries(SOF INTERFACE google_rtc_audio_processing)
-			target_link_libraries(SOF INTERFACE c++)
-			target_link_libraries(SOF INTERFACE c++abi)
+			target_link_libraries(SOF INTERFACE stdc++)
+			target_link_libraries(SOF INTERFACE supc++)
 			target_link_libraries(SOF INTERFACE m)
 			target_link_libraries(SOF INTERFACE c)
 			target_link_libraries(SOF INTERFACE gcc)
@@ -45,6 +45,7 @@ if(zephyr) ###  Zephyr ###
 		zephyr_library_sources(
 			google_ctc_audio_processing.c
 			google_ctc_audio_processing_${ipc_suffix}.c
+			google_ctc_static_stub.c
 		)
 		zephyr_library_sources_ifdef(CONFIG_GOOGLE_CTC_AUDIO_PROCESSING_MOCK
 			google_ctc_audio_processing_mock.c
@@ -54,8 +55,8 @@ if(zephyr) ###  Zephyr ###
 			zephyr_include_directories(${THIRD_PARTY}/include)
 			target_link_directories(SOF INTERFACE ${THIRD_PARTY}/lib)
 			target_link_libraries(SOF INTERFACE google_ctc_audio_processing)
-			target_link_libraries(SOF INTERFACE c++)
-			target_link_libraries(SOF INTERFACE c++abi)
+			target_link_libraries(SOF INTERFACE stdc++)
+			target_link_libraries(SOF INTERFACE supc++)
 			target_link_libraries(SOF INTERFACE m)
 			target_link_libraries(SOF INTERFACE c)
 			target_link_libraries(SOF INTERFACE gcc)

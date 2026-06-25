@@ -260,6 +260,7 @@ struct comp_dev *module_adapter_new_ext(const struct comp_driver *drv,
 	if (ret) {
 		comp_err(dev, "%d: module init data failed",
 			 ret);
+		tr_err(&module_adapter_tr, "module_adapter_new_ext: init_data failed %d for comp 0x%x", ret, config->id);
 		goto err;
 	}
 
@@ -298,6 +299,7 @@ struct comp_dev *module_adapter_new_ext(const struct comp_driver *drv,
 	if (ret) {
 		comp_err(dev, "%d: module initialization failed",
 			 ret);
+		tr_err(&module_adapter_tr, "module_adapter_new_ext: module_init failed %d for comp 0x%x", ret, config->id);
 		goto err;
 	}
 

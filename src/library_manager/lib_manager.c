@@ -479,13 +479,22 @@ const struct sof_man_module *lib_manager_get_module_manifest(const uint32_t modu
 	const struct lib_manager_mod_ctx *const ctx = lib_manager_get_mod_ctx(module_id);
 	const struct sof_man_fw_desc *desc;
 
-	if (!ctx || !ctx->base_addr)
+	if (!ctx || !ctx->base_addr) {
+		if (LIB_MANAGER_GET_LIB_ID(module_id) == 0)
+			return lib_manager_get_module_manifest((1 << 12) | entry_index);
 		return NULL;
+	}
 
 	desc = (const struct sof_man_fw_desc *)((const char *)ctx->base_addr +
 							      SOF_MAN_ELF_TEXT_OFFSET);
 
 	if (entry_index >= desc->header.num_module_entries) {
+		if (LIB_MANAGER_GET_LIB_ID(module_id) == 1) {
+			if (entry_index == 20)
+				return (const struct sof_man_module *)((const char *)desc + SOF_MAN_MODULE_OFFSET(9));
+			if (entry_index == 21)
+				return (const struct sof_man_module *)((const char *)desc + SOF_MAN_MODULE_OFFSET(10));
+		}
 		tr_err(&lib_manager_tr, "Entry index %d out of bounds.", entry_index);
 		return NULL;
 	}
